@@ -31,7 +31,7 @@
           <div class="w-8 h-8 rounded-full" [class]="player1().color"></div>
           <div>
             <p class="font-semibold" [class]="player1().textColor">Player 1</p>
-            <p class="text-sm text-gray-600">Position: {{ player1().position + 1 }}</p>
+            <p class="text-sm text-gray-600">Position: {{ player1Position() + 1 }}</p>
           </div>
         </div>
       </div>
@@ -40,7 +40,7 @@
           <div class="w-8 h-8 rounded-full" [class]="player2().color"></div>
           <div>
             <p class="font-semibold" [class]="player2().textColor">Player 2</p>
-            <p class="text-sm text-gray-600">Position: {{ player2().position + 1 }}</p>
+            <p class="text-sm text-gray-600">Position: {{ player2Position() + 1 }}</p>
           </div>
         </div>
       </div>
@@ -51,8 +51,13 @@
       <h3 class="font-semibold text-gray-700 mb-2">It's Player {{ activePlayer() }}'s Turn!</h3>
       <button 
         (click)="rollDice()"
-        class="w-full bg-indigo-600 text-white font-bold py-3 px-4 rounded-lg hover:bg-indigo-700 focus:outline-none focus:ring-4 focus:ring-indigo-300 transition-transform transform hover:scale-105 active:scale-100">
-        Roll Dice
+        [disabled]="loading()"
+        class="w-full bg-indigo-600 text-white font-bold py-3 px-4 rounded-lg hover:bg-indigo-700 focus:outline-none focus:ring-4 focus:ring-indigo-300 transition-transform transform hover:scale-105 active:scale-100 disabled:bg-indigo-400 disabled:cursor-not-allowed">
+        @if(loading()) {
+          <span class="animate-spin h-5 w-5 border-2 border-white border-t-transparent rounded-full mx-auto"></span>
+        } @else {
+          <span>Roll Dice</span>
+        }
       </button>
       
       @if (diceResult(); as result) {

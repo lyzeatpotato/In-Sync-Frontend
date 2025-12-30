@@ -1,12 +1,9 @@
-import { Component, ChangeDetectionStrategy, signal } from '@angular/core';
+import { Component, ChangeDetectionStrategy, inject, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
-
-interface Task {
-  id: number;
-  title: string;
-  description: string;
-  completed: boolean;
-}
+import { Router } from '@angular/router';
+import { TaskService } from '../../../services/task.service';
+import { Task } from '../../../models/task.model';
+import { catchError, of } from 'rxjs';
 
 @Component({
   selector: 'app-tasks',
@@ -14,27 +11,45 @@ interface Task {
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [CommonModule]
 })
-export class TasksComponent {
-  dailyTasks = signal<Task[]>([
-    { id: 1, title: 'Share a photo from your day', description: 'A pic is worth a thousand words!', completed: false },
-    { id: 2, title: 'Say "I love you"', description: 'Remind each other.', completed: true },
-    { id: 3, title: 'Ask about their day', description: 'And really listen.', completed: false },
-  ]);
+export class TasksComponent implements OnInit {
+  private taskService = inject(TaskService);
+  private router = inject(Router);
 
-  coupleTasks = signal<Task[]>([
-    { id: 1, title: 'Plan a date night', description: 'Something fun for the weekend.', completed: false },
-    { id: 2, title: 'Cook a meal together', description: 'Teamwork makes the dream work (and dinner).', completed: false },
-  ]);
+  dailyTasks = this.taskService.dailyTasks;
+  // For now, couple tasks are not implemented via API in this iteration
+  coupleTasks = this.taskService.coupleTasks;
 
-  toggleTask(task: Task, taskType: 'daily' | 'couple') {
-    if (taskType === 'daily') {
-      this.dailyTasks.update(tasks =>
-        tasks.map(t => t.id === task.id ? { ...t, completed: !t.completed } : t)
-      );
-    } else {
-      this.coupleTasks.update(tasks =>
-        tasks.map(t => t.id === task.id ? { ...t, completed: !t.completed } : t)
-      );
+  ngOnInit() {
+    this.taskService.getDailyTasks().pipe(
+      catchError(err => {
+        console.error('Failed to load tasks', err);
+        return of([]); // Return an empty array on error
+      })
+    ).subscribe();
+  }
+
+  selectTask(task: Task, taskType: 'daily' | 'couple') {
+    if (task.completed) {
+      // Logic for un-completing can be added here if the API supports it
+      return;
     }
+
+    if (task.requiresSubmission) {
+      // First, "start" the task with the API
+      this.taskService.startTask(task.assignment_id).subscribe({
+        next: () => {
+          this.router.navigate(['/tasks', taskType, task.assignment_id]);
+        },
+        error: (err) => {
+          // If already started, we can probably just navigate
+          if (err.status === 409) { // Conflict - already started
+            this.router.navigate(['/tasks', taskType, task.assignment_id]);
+          } else {
+            console.error('Failed to start task', err);
+          }
+        }
+      });
+    }
+    // Simple toggle tasks are no longer part of the current API design
   }
 }

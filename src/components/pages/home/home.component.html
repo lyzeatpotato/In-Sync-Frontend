@@ -5,34 +5,56 @@
   </header>
 
   <div class="max-w-3xl mx-auto bg-white/50 backdrop-blur-xl rounded-2xl shadow-lg p-6">
-    <h2 class="text-2xl font-bold text-center text-gray-700 mb-6">Couple Overview</h2>
-    <div class="flex justify-around items-center">
-      <!-- Player 1 -->
-      <div class="flex flex-col items-center gap-2">
-        <div class="relative">
-          <img src="https://picsum.photos/seed/person1/120/120" alt="Player 1 Avatar" class="rounded-full w-24 h-24 md:w-32 md:h-32 border-4 border-rose-300 shadow-md">
-          <span class="absolute bottom-0 right-0 block h-6 w-6 bg-green-400 border-2 border-white rounded-full"></span>
+    @if (userProfile(); as profile) {
+      <h2 class="text-2xl font-bold text-center text-gray-700 mb-6">Couple Overview</h2>
+      <div class="flex justify-around items-center">
+        <!-- Player 1 -->
+        <div class="flex flex-col items-center gap-2">
+          <div class="relative">
+            <img [src]="profile.avatar_url || 'https://picsum.photos/seed/person1/120/120'" alt="Your Avatar" class="rounded-full w-24 h-24 md:w-32 md:h-32 border-4 border-rose-300 shadow-md">
+            @if(profile.is_online) {
+              <span class="absolute bottom-0 right-0 block h-6 w-6 bg-green-400 border-2 border-white rounded-full"></span>
+            }
+          </div>
+          <p class="font-bold text-lg text-rose-600">{{ profile.username }}</p>
+          <p class="text-sm text-gray-500">Level {{ profile.level }}</p>
         </div>
-        <p class="font-bold text-lg text-rose-600">You</p>
-        <p class="text-sm text-gray-500">Level 5</p>
-      </div>
 
-      <!-- Connection Icon -->
-      <div class="text-pink-400">
-        <svg xmlns="http://www.w3.org/2000/svg" class="h-10 w-10 md:h-12 md:w-12 animate-pulse" viewBox="0 0 20 20" fill="currentColor">
-          <path fill-rule="evenodd" d="M3.172 5.172a4 4 0 015.656 0L10 6.343l1.172-1.171a4 4 0 115.656 5.656L10 17.657l-6.828-6.829a4 4 0 010-5.656z" clip-rule="evenodd" />
-        </svg>
-      </div>
-
-      <!-- Player 2 -->
-      <div class="flex flex-col items-center gap-2">
-        <div class="relative">
-          <img src="https://picsum.photos/seed/person2/120/120" alt="Player 2 Avatar" class="rounded-full w-24 h-24 md:w-32 md:h-32 border-4 border-sky-300 shadow-md">
-          <span class="absolute bottom-0 right-0 block h-6 w-6 bg-gray-400 border-2 border-white rounded-full"></span>
+        <!-- Connection Icon -->
+        <div class="text-pink-400">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-10 w-10 md:h-12 md:w-12 animate-pulse" viewBox="0 0 20 20" fill="currentColor">
+            <path fill-rule="evenodd" d="M3.172 5.172a4 4 0 015.656 0L10 6.343l1.172-1.171a4 4 0 115.656 5.656L10 17.657l-6.828-6.829a4 4 0 010-5.656z" clip-rule="evenodd" />
+          </svg>
         </div>
-        <p class="font-bold text-lg text-sky-600">Partner</p>
-        <p class="text-sm text-gray-500">Level 4</p>
+
+        <!-- Player 2 -->
+        @if (profile.partner; as partner) {
+          <div class="flex flex-col items-center gap-2">
+            <div class="relative">
+              <img [src]="partner.avatar_url || 'https://picsum.photos/seed/person2/120/120'" alt="Partner's Avatar" class="rounded-full w-24 h-24 md:w-32 md:h-32 border-4 border-sky-300 shadow-md">
+              @if(partner.is_online) {
+                <span class="absolute bottom-0 right-0 block h-6 w-6 bg-green-400 border-2 border-white rounded-full"></span>
+              } @else {
+                 <span class="absolute bottom-0 right-0 block h-6 w-6 bg-gray-400 border-2 border-white rounded-full"></span>
+              }
+            </div>
+            <p class="font-bold text-lg text-sky-600">{{ partner.username }}</p>
+            <p class="text-sm text-gray-500">Level {{ partner.level }}</p>
+          </div>
+        } @else {
+           <div class="flex flex-col items-center gap-2 text-center">
+             <div class="w-24 h-24 md:w-32 md:h-32 rounded-full border-4 border-dashed border-gray-300 flex items-center justify-center">
+                <span class="text-4xl text-gray-400">?</span>
+             </div>
+             <p class="font-bold text-lg text-gray-500">No Partner Yet</p>
+             <p class="text-sm text-gray-400">Bind with your partner!</p>
+           </div>
+        }
       </div>
-    </div>
+    } @else {
+      <div class="text-center p-8 text-gray-500">
+        Loading profile...
+      </div>
+    }
   </div>
 </div>
