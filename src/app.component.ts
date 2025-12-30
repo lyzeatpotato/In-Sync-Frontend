@@ -1,12 +1,11 @@
 import { Component, ChangeDetectionStrategy } from '@angular/core';
-import { GameMapComponent } from './components/game-map/game-map.component';
+import { RouterOutlet } from '@angular/router';
+import { NavigationComponent } from './components/navigation/navigation.component';
 
 @Component({
   selector: 'app-root',
   templateUrl: './app.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [GameMapComponent],
+  imports: [RouterOutlet, NavigationComponent],
 })
-export class AppComponent {
-  title = '同频 (In Sync)';
-}
+export class AppComponent {}

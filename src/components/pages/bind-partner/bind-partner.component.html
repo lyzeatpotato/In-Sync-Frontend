@@ -1,0 +1,74 @@
+<style>
+  .circle {
+    position: absolute;
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    animation: merge 4s ease-in-out infinite;
+  }
+  .player1-circle {
+    background-color: rgba(251, 113, 133, 0.5); /* rose-400 */
+    animation-delay: 0s;
+  }
+  .player2-circle {
+    background-color: rgba(56, 189, 248, 0.5); /* sky-400 */
+    animation-delay: 2s;
+  }
+  .heart {
+    opacity: 0;
+    transform: scale(0.5);
+    animation: appear 4s ease-in-out infinite;
+    animation-delay: 1.5s;
+  }
+
+  @keyframes merge {
+    0%, 100% { transform: translateX(-60px) scale(1); }
+    25% { transform: translateX(0) scale(0.7); }
+    50% { transform: translateX(60px) scale(1); }
+    75% { transform: translateX(0) scale(0.7); }
+  }
+
+  @keyframes appear {
+    0%, 100% { opacity: 0; transform: scale(0.5); }
+    25%, 75% { opacity: 1; transform: scale(1.1); }
+    50% { opacity: 0; transform: scale(0.5); }
+  }
+</style>
+<div class="min-h-screen flex flex-col items-center justify-center p-4 text-center">
+  <div class="w-full max-w-md">
+    <!-- Animation -->
+    <div class="relative h-40 mb-8 flex justify-center items-center">
+      <div class="circle player1-circle"></div>
+      <div class="circle player2-circle"></div>
+      <div class="text-pink-400">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-12 w-12 heart" viewBox="0 0 20 20" fill="currentColor">
+          <path fill-rule="evenodd" d="M3.172 5.172a4 4 0 015.656 0L10 6.343l1.172-1.171a4 4 0 115.656 5.656L10 17.657l-6.828-6.829a4 4 0 010-5.656z" clip-rule="evenodd" />
+        </svg>
+      </div>
+    </div>
+    
+    <h1 class="text-3xl font-bold text-gray-800">Connect with your Partner</h1>
+    <p class="text-gray-600 mt-2 mb-6">Enter the invite code from your partner to link your accounts and start your journey together.</p>
+
+    <div class="bg-white/50 backdrop-blur-xl rounded-2xl shadow-lg p-8">
+      <form class="space-y-4">
+        <div>
+          <label for="invite-code" class="sr-only">Invite Code</label>
+          <input id="invite-code" name="invite-code" type="text" required placeholder="Enter Invite Code"
+            class="w-full text-center tracking-widest text-lg px-3 py-3 border border-gray-300 rounded-md shadow-sm placeholder-gray-400 focus:outline-none focus:ring-indigo-500 focus:border-indigo-500">
+        </div>
+        
+        <div>
+          <button type="submit"
+            class="w-full flex justify-center py-3 px-4 border border-transparent rounded-md shadow-sm text-lg font-medium text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500">
+            Bind Accounts
+          </button>
+        </div>
+      </form>
+    </div>
+    
+    <p class="text-sm text-gray-500 mt-6">
+      Don't have a code? <a href="#" class="font-medium text-indigo-600 hover:text-indigo-500">Send an invitation</a>
+    </p>
+  </div>
+</div>

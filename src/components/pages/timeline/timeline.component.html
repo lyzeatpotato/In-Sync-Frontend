@@ -1,0 +1,34 @@
+<div class="p-4 md:p-8">
+  <header class="text-center mb-8">
+    <h1 class="text-3xl md:text-4xl font-bold text-gray-800">Our Timeline</h1>
+    <p class="text-md text-gray-600 mt-2">A history of our shared moments.</p>
+  </header>
+
+  <div class="max-w-3xl mx-auto">
+    <div class="relative">
+      <!-- Vertical line -->
+      <div class="absolute left-1/2 h-full w-0.5 bg-gray-300 -translate-x-1/2"></div>
+
+      <!-- Timeline items -->
+      <div class="space-y-12">
+        @for (event of events(); track event.id; let i = $index) {
+          <div class="relative flex items-center" [class]="i % 2 === 0 ? 'justify-start' : 'justify-end'">
+            <!-- Item container -->
+            <div class="w-[calc(50%-2rem)]" [class]="i % 2 === 0 ? 'text-left' : 'text-right'">
+              <div class="bg-white/60 backdrop-blur-lg p-4 rounded-lg shadow-md">
+                <p class="font-bold text-gray-800">{{ event.title }}</p>
+                <p class="text-sm text-gray-600">{{ event.description }}</p>
+                <time class="text-xs text-gray-400 mt-1 block">{{ event.timestamp }}</time>
+              </div>
+            </div>
+            
+            <!-- Icon in the middle -->
+            <div class="absolute left-1/2 -translate-x-1/2 w-10 h-10 rounded-full flex items-center justify-center text-white text-xl" [class]="event.color">
+              {{ event.icon }}
+            </div>
+          </div>
+        }
+      </div>
+    </div>
+  </div>
+</div>

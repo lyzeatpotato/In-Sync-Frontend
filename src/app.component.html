@@ -1,18 +1,4 @@
-<main class="min-h-screen w-full flex flex-col items-center justify-center p-4 md:p-8">
-  <div class="w-full max-w-7xl mx-auto">
-    <header class="text-center mb-6">
-      <h1 class="text-4xl md:text-5xl font-bold text-gray-800 tracking-tight">
-        同频
-      </h1>
-      <p class="text-lg text-gray-600 mt-2">A Couples' Adventure</p>
-    </header>
-
-    <div class="bg-white/50 backdrop-blur-xl rounded-2xl shadow-2xl p-4 md:p-6">
-      <app-game-map></app-game-map>
-    </div>
-
-    <footer class="text-center mt-8 text-gray-500">
-      <p>Built with ❤️ for shared journeys.</p>
-    </footer>
-  </div>
-</main>
+<div class="min-h-screen w-full bg-gradient-to-br from-pink-100 via-purple-100 to-indigo-200 pb-24">
+  <router-outlet></router-outlet>
+</div>
+<app-navigation></app-navigation>
